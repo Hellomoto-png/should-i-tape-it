@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Should I Tape It?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #f5f0e8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #1a1a1a;
+      margin-bottom: 0.25rem;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      color: #777;
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    label {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #333;
+      text-align: left;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      resize: vertical;
+      min-height: 100px;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #e63946;
+    }
+
+    button {
+      padding: 0.9rem 2rem;
+      font-size: 1.1rem;
+      font-family: inherit;
+      font-weight: bold;
+      background: #e63946;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background: #c1121f;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .answer {
+      margin-top: 2.5rem;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 12px;
+      border: 3px solid #e63946;
+      display: none;
+    }
+
+    .answer.visible {
+      display: block;
+      animation: pop 0.3s ease;
+    }
+
+    .answer-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #999;
+      margin-bottom: 0.5rem;
+    }
+
+    .answer-text {
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: #e63946;
+      line-height: 1;
+    }
+
+    .tape-icon {
+      font-size: 2rem;
+      margin-top: 0.5rem;
+    }
+
+    @keyframes pop {
+      0%   { transform: scale(0.85); opacity: 0; }
+      70%  { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      margin-top: 3rem;
+      color: #bbb;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Should I Tape It?</h1>
+    <p class="subtitle">The world's most advanced sports medicine consultation tool.</p>
+
+    <div class="form-group">
+      <label for="injury">Describe your injury:</label>
+      <textarea
+        id="injury"
+        placeholder="e.g. I think my leg is broken..."
+        rows="4"
+      ></textarea>
+      <button onclick="diagnose()">Get Expert Diagnosis</button>
+    </div>
+
+    <div class="answer" id="answer">
+      <div class="answer-label">Medical advice:</div>
+      <div class="answer-text">Tape it.</div>
+      <div class="tape-icon">🩹</div>
+    </div>
+
+    <footer>Not real medical advice. Probably.</footer>
+  </div>
+
+  <script>
+    function diagnose() {
+      const injury = document.getElementById('injury').value.trim();
+      if (!injury) return;
+      const answer = document.getElementById('answer');
+      answer.classList.remove('visible');
+      void answer.offsetWidth; // force reflow to replay animation
+      answer.classList.add('visible');
+    }
+
+    document.getElementById('injury').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        diagnose();
+      }
+    });
+  </script>
+</body>
+</html>
